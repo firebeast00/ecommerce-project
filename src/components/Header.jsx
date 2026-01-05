@@ -1,7 +1,13 @@
 import { NavLink } from "react-router";
 import "./Header.css";
 
-export function Header() {
+export function Header({ cart }) {
+  let totalQuantity = 0;
+
+  cart.forEach((item) => {
+    totalQuantity += item.quantity;
+  });
+
   return (
     <div className="header">
       <div className="left-section">
@@ -20,13 +26,13 @@ export function Header() {
       </div>
 
       <div className="right-section">
-        <NavLink className="orders-link header-link" to="orders">
+        <NavLink className="orders-link header-link" to="/orders">
           <span className="orders-text">Orders</span>
         </NavLink>
 
-        <NavLink className="cart-link header-link" to="checkout">
+        <NavLink className="cart-link header-link" to="/checkout">
           <img className="cart-icon" src="images/icons/cart-icon.png" />
-          <div className="cart-quantity">3</div>
+          <div className="cart-quantity">{totalQuantity}</div>
           <div className="cart-text">Cart</div>
         </NavLink>
       </div>
